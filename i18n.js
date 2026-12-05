@@ -1,5 +1,5 @@
 /* Ganti bahasa ID / EN.
-   Teks Indonesia ditulis langsung di HTML (default, terbaca Google).
+   Teks Indonesia ditulis langsung di HTML; tampilan awal pengunjung bahasa Inggris.
    Versi Inggris ditaruh di atribut elemen yang sama:
      data-en="..."          -> isi elemen (boleh berisi tag, tulis atribut tanpa tanda kutip: <span class=muted>)
      data-en-alt="..."      -> atribut alt
@@ -48,5 +48,5 @@
     apply(lang);
   }));
 
-  apply(read() === 'en' ? 'en' : 'id');
+  apply(read() === 'id' ? 'id' : 'en');
 })();

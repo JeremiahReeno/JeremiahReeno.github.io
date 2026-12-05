@@ -9,7 +9,7 @@
 <meta name="description" content="Portofolio Jeremiah Reeno De Satria Kurniawan Siauw, mahasiswa S1 Sistem Informasi Universitas Dinamika Surabaya. Mendesain UI/UX di Figma lalu membangunnya menjadi website dan aplikasi." data-en-content="Portfolio of Jeremiah Reeno De Satria Kurniawan Siauw, an Information Systems student at Universitas Dinamika Surabaya. Designs UI/UX in Figma, then builds it into websites and apps.">
 <meta name="author" content="Jeremiah Reeno De Satria Kurniawan Siauw">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0f1e">
+<meta name="theme-color" content="#EEEAE0">
 
 <!-- Google Search Console: tempel meta verifikasi di baris bawah ini setelah deploy -->
 <!-- <meta name="google-site-verification" content="KODE_DARI_GOOGLE"> -->
@@ -56,11 +56,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=30">
 <script>(function(d){d.classList.add('js');setTimeout(function(){d.classList.add('anim-off')},4000);
 /* Tema: pilihan tersimpan, kalau belum ada ikut pengaturan perangkat. Dipasang sebelum halaman tampil supaya tidak berkedip. */
 var t;try{t=localStorage.getItem('theme')}catch(e){}
-if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+if(t!=='light'&&t!=='dark')t='light';
 d.setAttribute('data-theme',t)})(document.documentElement)</script>
 </head>
 <body>
@@ -93,7 +93,6 @@ d.setAttribute('data-theme',t)})(document.documentElement)</script>
 
   <!-- ===== HERO ===== -->
   <section class="hero" aria-label="Perkenalan" data-en-aria-label="Introduction">
-    <canvas id="stars" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
       <p class="hero-kicker hero-anim" data-en="Information Systems student · Universitas Dinamika, Surabaya">S1 Sistem Informasi · Universitas Dinamika, Surabaya</p>
       <h1 class="hero-title">
@@ -384,10 +383,10 @@ d.setAttribute('data-theme',t)})(document.documentElement)</script>
   </div>
 </dialog>
 
-<script src="i18n.js?v=1"></script>
+<script src="i18n.js?v=2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="script.js?v=6" defer></script>
+<script src="script.js?v=7" defer></script>
 </body>
 </html>

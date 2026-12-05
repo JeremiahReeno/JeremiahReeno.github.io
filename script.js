@@ -3,8 +3,7 @@
    Tujuan tiap animasi (antislop R-19):
    - Nama di hero muncul per baris: satu titik fokus saat halaman dibuka.
    - Reveal per section: menuntun urutan baca, sekali saja, tidak berulang.
-   - Garis timeline terisi mengikuti scroll: menunjukkan urutan waktu.
-   - Bintang di hero hanya bereaksi pada kursor, tidak bergerak sendiri. */
+   - Garis timeline terisi mengikuti scroll: menunjukkan urutan waktu. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -31,7 +30,7 @@
     if (themeBtn) themeBtn.setAttribute('aria-label', light
       ? (en ? 'Switch to dark theme' : 'Ganti ke tema gelap')
       : (en ? 'Switch to light theme' : 'Ganti ke tema terang'));
-    if (themeMeta) themeMeta.content = light ? '#f5f7fc' : '#0a0f1e';
+    if (themeMeta) themeMeta.content = light ? '#EEEAE0' : '#11100E';
   };
   themeBtn && themeBtn.addEventListener('click', () => {
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
@@ -57,8 +56,6 @@
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-
-  stars();
 
   /* ===== Amplop di layar sentuh (tanpa hover): terbuka sendiri saat terlihat ===== */
   if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
@@ -121,7 +118,7 @@
   ScrollTrigger.batch('.rv', {
     start: 'top 90%',
     once: true,
-    onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: .7, ease: 'power2.out', stagger: .07, overwrite: true })
+    onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: .6, ease: 'power2.out', stagger: .07, overwrite: true })
   });
 
   /* ===== Timeline: titik muncul berurutan, garis terisi mengikuti scroll ===== */
@@ -136,51 +133,4 @@
     });
     root.classList.add('dots');
   });
-
-  /* ===== Bintang di hero: diam, garis muncul ke arah kursor ===== */
-  function stars() {
-    const c = $('#stars'); if (!c) return;
-    const ctx = c.getContext('2d');
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    let w, h, pts = [], mouse = null, queued = false, lineRgb, dotColor;
-    // Warna bintang diambil dari token CSS, jadi ikut tema gelap/terang
-    const readColors = () => {
-      const cs = getComputedStyle(root);
-      lineRgb = cs.getPropertyValue('--star-line').trim() || '96,165,250';
-      dotColor = cs.getPropertyValue('--star-dot').trim() || 'rgba(191,219,254,.7)';
-    };
-    readColors();
-    document.addEventListener('themechange', () => { readColors(); draw(); });
-    const size = () => {
-      w = c.clientWidth; h = c.clientHeight;
-      c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(90, w * h / 16000));
-      pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.3 + .4 }));
-      draw();
-    };
-    const draw = () => {
-      queued = false;
-      ctx.clearRect(0, 0, w, h);
-      ctx.lineWidth = 1;
-      for (let i = 0; i < pts.length; i++) {
-        const a = pts[i];
-        for (let j = i + 1; j < pts.length; j++) {
-          const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 110) { ctx.strokeStyle = `rgba(${lineRgb},${(1 - d / 110) * .16})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-        }
-        if (mouse) {
-          const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-          if (md < 170) { ctx.strokeStyle = `rgba(${lineRgb},${(1 - md / 170) * .5})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
-        }
-        ctx.fillStyle = dotColor;
-        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
-      }
-    };
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-    size();
-    addEventListener('resize', size);
-    const hero = c.parentElement;
-    hero.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; queue(); });
-    hero.addEventListener('pointerleave', () => { mouse = null; queue(); });
-  }
 })();
