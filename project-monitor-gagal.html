@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor Gagal dan Pending | Jeremiah Reeno Siauw</title>
+<meta name="description" content="Monitor Gagal dan Pending: aplikasi web yang memantau transaksi sukses, gagal, dan pending per produk dan provider, mengirim peringatan saat melewati ambang, dan mencatat eskalasi. Dibangun sendiri dengan Laravel 13, MySQL, dan Tailwind CSS." data-en-content="Monitor Gagal dan Pending: a web app that tracks successful, failed, and pending transactions per product and provider, sends alerts when thresholds are exceeded, and logs escalations. Built solo with Laravel 13, MySQL, and Tailwind CSS.">
+<link rel="canonical" href="https://jeremiahreeno.github.io/project-monitor-gagal.html">
+<meta property="og:url" content="https://jeremiahreeno.github.io/project-monitor-gagal.html">
+<meta property="og:image" content="https://jeremiahreeno.github.io/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#EEEAE0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=38">
+<script>(function(d){d.classList.add('js');setTimeout(function(){d.classList.add('anim-off')},4000);
+/* Tema: pilihan tersimpan, kalau belum ada ikut pengaturan perangkat. Dipasang sebelum halaman tampil supaya tidak berkedip. */
+var t;try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t='light';
+d.setAttribute('data-theme',t)})(document.documentElement)</script>
+</head>
+<body class="sub">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="brand">Jeremiah Reeno</a>
+  <div class="nav-end">
+    <nav class="links" id="links" aria-label="Navigasi utama" data-en-aria-label="Main navigation">
+      <a href="index.html#about" data-en="About me">Tentang saya</a>
+      <a href="index.html#skills" data-en="Skills">Keahlian</a>
+      <a href="index.html#journey" data-en="Journey">Riwayat</a>
+      <a href="index.html#works" aria-current="page" data-en="Portfolio">Portofolio</a>
+      <a href="index.html#contact" class="pill" data-en="Contact">Kontak</a>
+    </nav>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="Ganti ke tema terang">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <div class="lang" role="group" aria-label="Pilih bahasa" data-en-aria-label="Choose language">
+      <button type="button" data-lang="id" aria-pressed="true" lang="id" title="Bahasa Indonesia">ID</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Buka menu" data-en-aria-label="Open menu" aria-expanded="false" aria-controls="links"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <header class="page-head detail-head">
+    <a class="crumb" href="projects.html" data-en="<span aria-hidden=true>←</span> Back to Projects"><span aria-hidden="true">←</span> Kembali ke Proyek</a>
+    <p class="label" data-en="Web app · Solo project">Aplikasi web · Proyek solo</p>
+    <h1 class="page-title">Monitor Gagal dan Pending</h1>
+    <p class="lead" data-en="A web app for tracking successful, failed, and pending transactions per product and electronic payment provider. The operations team uploads a daily summary as CSV. The system compares it with the configured thresholds, sends alerts by email, and logs escalations to the provider.">Aplikasi web untuk memantau jumlah transaksi sukses, gagal, dan pending per produk dan provider pembayaran elektronik. Tim operasional mengunggah ringkasan harian lewat CSV. Sistem membandingkannya dengan ambang yang ditetapkan, mengirim peringatan lewat email, dan mencatat eskalasi ke provider.</p>
+    <p class="body" data-en="Built solo, from design to testing. The app stores aggregate numbers only.">Dikerjakan sendiri, dari perancangan hingga pengujian. Aplikasi hanya menyimpan angka agregat.</p>
+    <dl class="facts">
+      <div><dt data-en="Role">Peran</dt><dd>Developer</dd></div>
+      <div><dt data-en="Year">Tahun</dt><dd>2026</dd></div>
+      <div><dt>Status</dt><dd><span class="status done" data-en="Features complete, not yet deployed">Fitur selesai, belum dipasang di hosting</span></dd></div>
+      <div><dt data-en="Team">Tim</dt><dd>Solo</dd></div>
+    </dl>
+  </header>
+
+  <section class="detail-sec">
+    <h2 class="h3 rv" data-en="Technology">Teknologi</h2>
+    <ul class="tools rv">
+      <li><img src="assets/tools/laravel.svg" alt="" width="36" height="36">Laravel 13</li>
+      <li><img src="assets/tools/php.svg" alt="" width="36" height="36">PHP 8.4</li>
+      <li><span class="ti" aria-hidden="true">B</span><span>Blade<small data-en="Laravel templates">Template Laravel</small></span></li>
+      <li><img src="assets/tools/tailwind.svg" alt="" width="36" height="36">Tailwind CSS 4</li>
+      <li><img src="assets/tools/vite.svg" alt="" width="36" height="36">Vite</li>
+      <li><img src="assets/tools/mysql.svg" alt="" width="36" height="36">MySQL</li>
+      <li><span class="ti" aria-hidden="true">SP</span><span>Spatie<small data-en="Permission, Activitylog, Media Library">Permission, Activitylog, Media Library</small></span></li>
+      <li><span class="ti" aria-hidden="true">SA</span><span>SweetAlert2</span></li>
+      <li><span class="ti" aria-hidden="true">PU</span><span>PHPUnit<small data-en="66 automated tests">66 tes otomatis</small></span></li>
+      <li><img src="assets/tools/git.svg" alt="" width="36" height="36">Git</li>
+      <li><img src="assets/tools/github.svg" alt="" width="36" height="36">GitHub</li>
+      <li><span class="ti" aria-hidden="true">AI</span><span>LLM<small data-en="optional, off by default">opsional, nonaktif secara bawaan</small></span></li>
+    </ul>
+  </section>
+
+  <section class="detail-sec">
+    <h2 class="h3 rv" data-en="What was built">Apa saja yang dikerjakan</h2>
+    <ul class="points rv">
+      <li data-en="Sign-in with three roles (Superadmin, Ops Monitor, Member). There is no self-registration: accounts are created by an email invitation that expires in 72 hours, and new users must change their password and accept the terms on first sign-in.">Login dengan tiga peran (Superadmin, Ops Monitor, Member). Tidak ada pendaftaran mandiri: akun dibuat lewat undangan email yang kedaluwarsa dalam 72 jam, dan pengguna baru wajib mengganti password serta menyetujui syarat saat login pertama.</li>
+      <li data-en="Daily summary CSV import of up to 5,000 rows. Invalid rows are rejected with the line number and reason, valid rows are still saved, and re-importing the same date overwrites the old data.">Impor CSV ringkasan harian hingga 5.000 baris. Baris yang salah ditolak dengan nomor baris dan alasannya, baris yang benar tetap masuk, dan impor ulang tanggal yang sama menimpa data lama.</li>
+      <li data-en="Automatic alerts when the failed count, pending count, or pending age passes a threshold. Thresholds can be set globally, per product, or per provider. One alert per hour for the same combination is sent through an email queue, and each user can turn it off.">Peringatan otomatis saat jumlah gagal, jumlah pending, atau usia pending melewati ambang. Ambang bisa diatur global, per produk, atau per provider. Satu peringatan per jam untuk kombinasi yang sama dikirim lewat antrean email, dan tiap pengguna dapat mematikannya.</li>
+      <li data-en="Escalation logging to providers and a CSV recap export. An optional AI feature drafts the escalation message from aggregate data: off by default, uses an encrypted API key, and staff must approve the draft.">Pencatatan eskalasi ke provider dan ekspor rekap CSV. Fitur AI opsional menyusun draf pesan eskalasi dari data agregat: nonaktif secara bawaan, memakai API key terenkripsi, dan drafnya wajib disetujui staf.</li>
+      <li data-en="Platform settings: name, logo, theme color (WCAG contrast checked), Indonesian and English, time zone, maintenance mode, and email verification. All sensitive actions are recorded in the audit log.">Pengaturan platform: nama, logo, warna tema (kontras WCAG diperiksa), bahasa Indonesia dan Inggris, zona waktu, mode pemeliharaan, dan verifikasi email. Semua tindakan sensitif tercatat di log audit.</li>
+      <li data-en="A landing page and three legal pages in two languages, plus an in-app user guide with search and topics matched to the page and role.">Halaman landing dan tiga halaman legal dalam dua bahasa, serta panduan penggunaan di dalam aplikasi dengan pencarian dan topik sesuai halaman dan peran.</li>
+      <li data-en="User account: profile photo (EXIF stripped), active sessions, and personal data export. The sidebar can be collapsed, and the layout is responsive from 390 px to desktop.">Akun pengguna: foto profil (EXIF dibuang), sesi aktif, dan ekspor data pribadi. Sidebar bisa diciutkan, dan tampilan responsif dari 390 px sampai desktop.</li>
+      <li data-en="The app stores aggregate numbers only. Card data, customer data, and funds are not stored.">Aplikasi hanya menyimpan angka agregat. Data kartu, data nasabah, dan dana tidak disimpan.</li>
+      <li data-en="Testing: 66 automated tests pass on PHP 8.4 and 8.3, plus headless browser tests with no JavaScript errors and a dependency audit with no known vulnerabilities.">Pengujian: 66 tes otomatis lulus di PHP 8.4 dan 8.3, ditambah pengujian peramban headless tanpa error JavaScript dan audit dependensi tanpa kerentanan.</li>
+    </ul>
+  </section>
+
+  <section class="detail-sec">
+    <h2 class="h3 rv" data-en="Result">Hasil</h2>
+    <h3 class="shots-role rv" data-en="Public pages">Halaman publik</h3>
+    <div class="screens wide rv">
+      <figure class="screen">
+        <img src="assets/monitor-gagal/halaman-depan.jpg" alt="Monitor Gagal dan Pending: halaman depan dengan judul "Tahu provider mana yang mulai sering gagal"" data-en-alt="Monitor Gagal dan Pending: landing page with the headline about spotting providers that start failing often" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Landing page.">Halaman depan.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/monitor-gagal/halaman-masuk.jpg" alt="Monitor Gagal dan Pending: halaman masuk" data-en-alt="Monitor Gagal dan Pending: sign-in page" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Sign-in page: accounts are created by invitation, no self-registration.">Halaman masuk: akun dibuat lewat undangan, tanpa pendaftaran mandiri.</figcaption>
+      </figure>
+    </div>
+    <h3 class="shots-role rv" data-en="Panel (sample data)">Panel (data contoh)</h3>
+    <div class="screens wide rv">
+      <figure class="screen">
+        <img src="assets/monitor-gagal/dasbor.jpg" alt="Monitor Gagal dan Pending: dasbor ringkasan harian per produk dan provider, dengan baris yang melewati ambang ditandai merah" data-en-alt="Monitor Gagal dan Pending: dashboard with the daily summary per product and provider, rows over a threshold highlighted in red" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Dashboard: daily summary per product and provider, rows over a threshold highlighted.">Dasbor: ringkasan harian per produk dan provider, baris di atas ambang ditandai.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/monitor-gagal/peringatan.jpg" alt="Monitor Gagal dan Pending: daftar peringatan gagal, pending, dan pending lama" data-en-alt="Monitor Gagal dan Pending: list of failed, pending, and old-pending alerts" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Alerts: raised when a number passes its threshold, at most one per hour for the same combination.">Peringatan: muncul saat angka melewati ambang, maksimal satu per jam untuk kombinasi yang sama.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/monitor-gagal/impor-status.jpg" alt="Monitor Gagal dan Pending: hasil impor CSV dengan baris yang ditolak beserta alasannya" data-en-alt="Monitor Gagal dan Pending: CSV import result with a rejected row and the reason" width="1440" height="900" loading="lazy">
+        <figcaption data-en="CSV import: invalid rows are rejected with the line number and reason.">Impor CSV: baris yang salah ditolak dengan nomor baris dan alasannya.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/monitor-gagal/eskalasi.jpg" alt="Monitor Gagal dan Pending: catatan eskalasi ke provider" data-en-alt="Monitor Gagal dan Pending: escalation log to providers" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Escalations: communication log to providers with status and response.">Eskalasi: catatan komunikasi ke provider beserta status dan tanggapannya.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <nav class="detail-end rv" aria-label="Navigasi proyek" data-en-aria-label="Project navigation">
+    <a class="btn ghost" href="projects.html" data-en="<span aria-hidden=true>←&nbsp;</span> All projects"><span aria-hidden="true">←&nbsp;</span> Semua proyek</a>
+  </nav>
+</main>
+
+<footer class="wrap foot">
+  <span>© <span id="year">2026</span> Jeremiah Reeno De Satria Kurniawan Siauw</span>
+  <a href="index.html" data-en="Home">Beranda</a>
+</footer>
+
+<script src="i18n.js?v=2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="script.js?v=7" defer></script>
+</body>
+</html>

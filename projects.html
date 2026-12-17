@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=38">
 <script>(function(d){d.classList.add('js');setTimeout(function(){d.classList.add('anim-off')},4000);
 /* Tema: pilihan tersimpan, kalau belum ada ikut pengaturan perangkat. Dipasang sebelum halaman tampil supaya tidak berkedip. */
 var t;try{t=localStorage.getItem('theme')}catch(e){}
@@ -56,6 +56,28 @@ d.setAttribute('data-theme',t)})(document.documentElement)</script>
 
   <!-- Tambah proyek: salin satu <a class="work"> lalu ganti isinya (versi Inggris di atribut data-en) -->
   <div class="folder-grid">
+    <a class="work rv" href="project-monitor-gagal.html">
+      <div class="thumb duo">
+        <img src="assets/monitor-gagal/thumb-dasbor.jpg" alt="" width="720" height="360" loading="lazy">
+        <img src="assets/monitor-gagal/thumb-peringatan.jpg" alt="" width="720" height="360" loading="lazy">
+      </div>
+      <div class="work-info">
+        <h2>Monitor Gagal dan Pending</h2>
+        <p data-en="A web app that tracks failed and pending transactions per product and provider, sends alerts past a threshold, and logs escalations.">Aplikasi web pemantau transaksi gagal dan pending per produk dan provider, dengan peringatan saat melewati ambang dan catatan eskalasi.</p>
+        <span class="work-go" data-en="View details <span aria-hidden=true>→</span>">Lihat detail <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <a class="work rv" href="project-yield-susut.html">
+      <div class="thumb duo">
+        <img src="assets/yield-susut/thumb-terang.jpg" alt="" width="720" height="360" loading="lazy">
+        <img src="assets/yield-susut/thumb-gelap.jpg" alt="" width="720" height="360" loading="lazy">
+      </div>
+      <div class="work-info">
+        <h2>Yield dan Susut Resin</h2>
+        <p data-en="A web app for recording factory production: it calculates yield and loss for every batch and flags batches outside the normal limits for QC review.">Aplikasi web pencatatan produksi pabrik: menghitung yield dan susut tiap batch dan menandai batch di luar batas normal untuk ditinjau QC.</p>
+        <span class="work-go" data-en="View details <span aria-hidden=true>→</span>">Lihat detail <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
     <a class="work rv" href="project-llyonne.html">
       <div class="thumb logo-thumb">
         <img src="assets/tools/laravel.svg" alt="" loading="lazy">
@@ -70,11 +92,9 @@ d.setAttribute('data-theme',t)})(document.documentElement)</script>
       </div>
     </a>
     <a class="work rv" href="project-ai-advisor.html">
-      <div class="thumb logo-thumb">
-        <img src="assets/tools/laravel.svg" alt="" loading="lazy">
-        <img src="assets/tools/python.svg" alt="" loading="lazy">
-        <img src="assets/tools/mysql.svg" alt="" loading="lazy">
-        <img src="assets/tools/huggingface.svg" alt="" loading="lazy">
+      <div class="thumb duo">
+        <img src="assets/ai-advisor/thumb-kaprodi.jpg" alt="" width="720" height="360" loading="lazy">
+        <img src="assets/ai-advisor/thumb-mahasiswa.jpg" alt="" width="720" height="360" loading="lazy">
       </div>
       <div class="work-info">
         <h2>AI Academic Advisor</h2>

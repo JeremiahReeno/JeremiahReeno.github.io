@@ -56,7 +56,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=38">
 <script>(function(d){d.classList.add('js');setTimeout(function(){d.classList.add('anim-off')},4000);
 /* Tema: pilihan tersimpan, kalau belum ada ikut pengaturan perangkat. Dipasang sebelum halaman tampil supaya tidak berkedip. */
 var t;try{t=localStorage.getItem('theme')}catch(e){}
@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t)})(document.documentElement)</script>
     <div class="wrap about">
       <div class="about-card rv">
         <div class="photo">
-          <img src="assets/foto-jeremiah.jpg" alt="Foto Jeremiah Reeno" data-en-alt="Photo of Jeremiah Reeno" width="900" height="1200" loading="lazy">
+          <img src="assets/foto-jeremiah.jpg?v=2" alt="Foto Jeremiah Reeno" data-en-alt="Photo of Jeremiah Reeno" width="900" height="1200" loading="lazy">
         </div>
         <dl class="id-meta">
           <div><dt data-en="Name">Nama</dt><dd>Jeremiah Reeno De Satria Kurniawan Siauw</dd></div>
@@ -140,15 +140,8 @@ d.setAttribute('data-theme',t)})(document.documentElement)</script>
       <div class="skills">
         <article class="skill-col rv">
           <h3 data-en="Hard skills">Keahlian teknis</h3>
-          <ul class="skill-list">
-            <li><span>Figma</span></li>
-            <li><span>UI/UX Design</span></li>
-            <li><span>HTML & CSS</span></li>
-            <li><span>JavaScript</span></li>
-            <li><span>PHP</span></li>
-            <li><span>Laravel</span></li>
-            <li><span>MySQL & SQL</span></li>
-            <li><span>Git & GitHub</span></li>
+          <ul class="chips">
+            <li>Figma</li><li>UI/UX Design</li><li>HTML & CSS</li><li>JavaScript</li><li>PHP</li><li>Laravel</li><li>MySQL & SQL</li><li>Git & GitHub</li>
           </ul>
         </article>
         <article class="skill-col soft rv">
@@ -213,10 +206,10 @@ d.setAttribute('data-theme',t)})(document.documentElement)</script>
                 <a class="tl-link" href="https://github.com/dionisiusnp/topup-game" target="_blank" rel="noopener" data-en="Repo on GitHub <span aria-hidden=true>↗</span><span class=sr>(new tab)</span>">Repo di GitHub <span aria-hidden="true">↗</span><span class="sr">(tab baru)</span></a>
               </div>
             </li>
-            <li class="tl-item now">
-              <p class="tl-when" data-en="2026 · present <span class=kind>Team project, 8 people</span>">2026 · sekarang <span class="kind">Proyek tim, 8 orang</span></p>
+            <li class="tl-item">
+              <p class="tl-when" data-en="2026 <span class=kind>Team project, 8 people</span>">2026 <span class="kind">Proyek tim, 8 orang</span></p>
               <h4>AI Academic Advisor</h4>
-              <p class="tl-role" data-en="Developer · Laravel 12, Python, MySQL · In development">Developer · Laravel 12, Python, MySQL · Dalam pengembangan</p>
+              <p class="tl-role" data-en="Developer · Laravel 12, Python, MySQL · Completed">Developer · Laravel 12, Python, MySQL · Selesai</p>
               <ul class="tl-points">
                 <li data-en="Developing a web-based academic assistant that helps Information Systems students plan their courses, choose a concentration, and check final project eligibility.">Mengembangkan asisten akademik berbasis web yang membantu mahasiswa S1 Sistem Informasi menyusun KRS, memilih peminatan, dan memeriksa kelayakan Tugas Akhir.</li>
                 <li data-en="Processing academic data: 68 courses from the official curriculum and CSV imports from SIAKAD.">Mengolah data akademik: 68 mata kuliah dari kurikulum resmi dan impor data SIAKAD dari CSV.</li>
@@ -226,6 +219,30 @@ d.setAttribute('data-theme',t)})(document.documentElement)</script>
                 <!-- REPO PRIVATE: hapus tanda komentar ini setelah repo ai-academic-advisor dijadikan public
                 <a class="tl-link" href="https://github.com/JeremiahReeno/ai-academic-advisor" target="_blank" rel="noopener" data-en="Repo on GitHub <span aria-hidden=true>↗</span><span class=sr>(new tab)</span>">Repo di GitHub <span aria-hidden="true">↗</span><span class="sr">(tab baru)</span></a>
                 -->
+              </div>
+            </li>
+            <li class="tl-item">
+              <p class="tl-when" data-en="2026 <span class=kind>Solo project</span>">2026 <span class="kind">Proyek solo</span></p>
+              <h4>Yield dan Susut Resin</h4>
+              <p class="tl-role" data-en="Developer · Laravel 13, PHP, MySQL · Completed">Developer · Laravel 13, PHP, MySQL · Selesai</p>
+              <ul class="tl-points">
+                <li data-en="Built a web app that calculates yield and loss for every production batch and flags batches outside the normal limits for QC review.">Membangun aplikasi web yang menghitung yield dan susut tiap batch produksi dan menandai batch di luar batas normal untuk ditinjau QC.</li>
+                <li data-en="Wrote 149 automated tests, a four-role access system, an Excel export, and a bilingual light and dark interface.">Menulis 149 tes otomatis, hak akses empat peran, ekspor Excel, dan antarmuka dua bahasa dengan mode terang dan gelap.</li>
+              </ul>
+              <div class="tl-links">
+                <a class="tl-link" href="project-yield-susut.html" data-en="View project details <span aria-hidden=true>→</span>">Lihat detail proyek <span aria-hidden="true">→</span></a>
+              </div>
+            </li>
+            <li class="tl-item">
+              <p class="tl-when" data-en="2026 <span class=kind>Solo project</span>">2026 <span class="kind">Proyek solo</span></p>
+              <h4>Monitor Gagal dan Pending</h4>
+              <p class="tl-role" data-en="Developer · Laravel 13, PHP, MySQL · Features complete">Developer · Laravel 13, PHP, MySQL · Fitur selesai</p>
+              <ul class="tl-points">
+                <li data-en="Built a web app that imports daily transaction summaries from CSV, compares them with thresholds per product and provider, and sends alerts by email.">Membangun aplikasi web yang mengimpor ringkasan transaksi harian dari CSV, membandingkannya dengan ambang per produk dan provider, lalu mengirim peringatan lewat email.</li>
+                <li data-en="Added escalation logging, three access roles, an audit log, and 66 automated tests.">Menambah pencatatan eskalasi, tiga peran akses, log audit, dan 66 tes otomatis.</li>
+              </ul>
+              <div class="tl-links">
+                <a class="tl-link" href="project-monitor-gagal.html" data-en="View project details <span aria-hidden=true>→</span>">Lihat detail proyek <span aria-hidden="true">→</span></a>
               </div>
             </li>
           </ol>

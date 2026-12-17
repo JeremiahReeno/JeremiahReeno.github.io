@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yield dan Susut Resin | Jeremiah Reeno Siauw</title>
+<meta name="description" content="Yield dan Susut Resin: aplikasi web pencatatan produksi pabrik nonwoven yang menghitung yield dan susut tiap batch, dibangun sendiri dengan Laravel 13, MySQL, dan Tailwind CSS." data-en-content="Yield dan Susut Resin: a web app for recording nonwoven factory production that calculates yield and loss for every batch, built solo with Laravel 13, MySQL, and Tailwind CSS.">
+<link rel="canonical" href="https://jeremiahreeno.github.io/project-yield-susut.html">
+<meta property="og:url" content="https://jeremiahreeno.github.io/project-yield-susut.html">
+<meta property="og:image" content="https://jeremiahreeno.github.io/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#EEEAE0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=38">
+<script>(function(d){d.classList.add('js');setTimeout(function(){d.classList.add('anim-off')},4000);
+/* Tema: pilihan tersimpan, kalau belum ada ikut pengaturan perangkat. Dipasang sebelum halaman tampil supaya tidak berkedip. */
+var t;try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t='light';
+d.setAttribute('data-theme',t)})(document.documentElement)</script>
+</head>
+<body class="sub">
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="brand">Jeremiah Reeno</a>
+  <div class="nav-end">
+    <nav class="links" id="links" aria-label="Navigasi utama" data-en-aria-label="Main navigation">
+      <a href="index.html#about" data-en="About me">Tentang saya</a>
+      <a href="index.html#skills" data-en="Skills">Keahlian</a>
+      <a href="index.html#journey" data-en="Journey">Riwayat</a>
+      <a href="index.html#works" aria-current="page" data-en="Portfolio">Portofolio</a>
+      <a href="index.html#contact" class="pill" data-en="Contact">Kontak</a>
+    </nav>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="Ganti ke tema terang">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <div class="lang" role="group" aria-label="Pilih bahasa" data-en-aria-label="Choose language">
+      <button type="button" data-lang="id" aria-pressed="true" lang="id" title="Bahasa Indonesia">ID</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Buka menu" data-en-aria-label="Open menu" aria-expanded="false" aria-controls="links"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <header class="page-head detail-head">
+    <a class="crumb" href="projects.html" data-en="<span aria-hidden=true>←</span> Back to Projects"><span aria-hidden="true">←</span> Kembali ke Proyek</a>
+    <p class="label" data-en="Web app · Solo project">Aplikasi web · Proyek solo</p>
+    <h1 class="page-title">Yield dan Susut Resin</h1>
+    <p class="lead" data-en="A web app for recording production at a nonwoven factory. Operators enter the material in, finished rolls, and rejects for each batch. The app calculates yield and loss with the same formula for every batch, then flags batches whose loss falls outside the normal limits for their product. A QC Supervisor closes the review with a cause note, and the yield trend can be downloaded to Excel.">Aplikasi web untuk mencatat produksi di pabrik nonwoven. Operator mengisi bahan masuk, roll jadi, dan reject per batch. Aplikasi menghitung yield dan susut dengan rumus yang sama untuk semua batch, lalu menandai batch yang susutnya keluar dari batas normal produknya. Supervisor QC menutup tinjauan dengan catatan penyebab, dan tren yield bisa diunduh ke Excel.</p>
+    <p class="body" data-en="Built solo, from the database and calculation logic to the interface and automated tests.">Dikerjakan sendiri, dari database dan logika perhitungan sampai antarmuka dan tes otomatis.</p>
+    <dl class="facts">
+      <div><dt data-en="Role">Peran</dt><dd>Developer</dd></div>
+      <div><dt data-en="Year">Tahun</dt><dd>2026</dd></div>
+      <div><dt>Status</dt><dd><span class="status done" data-en="Completed">Selesai</span></dd></div>
+      <div><dt data-en="Team">Tim</dt><dd>Solo</dd></div>
+    </dl>
+  </header>
+
+  <section class="detail-sec">
+    <h2 class="h3 rv" data-en="Technology">Teknologi</h2>
+    <ul class="tools rv">
+      <li><img src="assets/tools/laravel.svg" alt="" width="36" height="36">Laravel 13</li>
+      <li><img src="assets/tools/php.svg" alt="" width="36" height="36">PHP 8.4</li>
+      <li><span class="ti" aria-hidden="true">B</span><span>Blade<small data-en="Laravel templates">Template Laravel</small></span></li>
+      <li><img src="assets/tools/tailwind.svg" alt="" width="36" height="36">Tailwind CSS 4</li>
+      <li><img src="assets/tools/vite.svg" alt="" width="36" height="36">Vite</li>
+      <li><img src="assets/tools/mysql.svg" alt="" width="36" height="36">MySQL</li>
+      <li><span class="ti" aria-hidden="true">PU</span><span>PHPUnit<small data-en="149 automated tests">149 tes otomatis</small></span></li>
+      <li><span class="ti" aria-hidden="true">Pi</span><span>Laravel Pint</span></li>
+      <li><span class="ti" aria-hidden="true">SP</span><span>Spatie<small data-en="Permission, Activity Log, Media Library">Permission, Activity Log, Media Library</small></span></li>
+      <li><span class="ti" aria-hidden="true">OS</span><span>OpenSpout<small data-en="Excel export">ekspor Excel</small></span></li>
+      <li><span class="ti" aria-hidden="true">SA</span><span>SweetAlert2</span></li>
+      <li><img src="assets/tools/git.svg" alt="" width="36" height="36">Git</li>
+      <li><img src="assets/tools/github.svg" alt="" width="36" height="36">GitHub</li>
+      <li><span class="ti" aria-hidden="true">AI</span><span>LLM<small data-en="optional, planned">opsional, direncanakan</small></span></li>
+    </ul>
+  </section>
+
+  <section class="detail-sec">
+    <h2 class="h3 rv" data-en="What was built">Apa saja yang dikerjakan</h2>
+    <ul class="points rv">
+      <li data-en="Yield and loss are calculated per batch in one place, with the same result in the list, detail, trend, and export. Roll output can be recorded in kilograms or meters.">Perhitungan yield dan susut per batch di satu tempat, dengan hasil yang sama di daftar, detail, tren, dan ekspor. Hasil roll bisa dicatat dalam kilogram atau meter.</li>
+      <li data-en="A normal pattern for each product (minimum and maximum loss limits). A batch outside the limits automatically gets the "Awaiting review" status, and a product without a pattern is never flagged.">Pola normal per produk (batas susut minimum dan maksimum). Batch di luar batas otomatis berstatus "Menunggu tinjauan", dan produk tanpa pola tidak pernah ditandai.</li>
+      <li data-en="QC review by the QC Supervisor with a cause note, plus shift notes that can be attached to several batches.">Tinjauan QC oleh Supervisor QC dengan catatan penyebab, serta catatan shift yang bisa dilampirkan ke beberapa batch.</li>
+      <li data-en="Daily yield trend per product with period totals, and Excel export.">Tren yield harian per produk dengan total periode, dan ekspor ke Excel.</li>
+      <li data-en="Four roles (Superadmin, Production Operator, QC Supervisor, Member) with different permissions, and sign-in by email invitation with no self-registration.">Empat peran (Superadmin, Operator Produksi, Supervisor QC, Anggota) dengan hak akses berbeda, dan login lewat undangan email tanpa pendaftaran mandiri.</li>
+      <li data-en="Superadmin settings panel: users, branding, system email, security, maintenance mode, and audit log.">Panel pengaturan Superadmin: pengguna, branding, email sistem, keamanan, mode pemeliharaan, dan log audit.</li>
+      <li data-en="Optional AI summary, off by default. The AI only drafts a cause from shift notes, and staff must approve it. The AI never changes the calculation.">Ringkasan AI opsional yang nonaktif secara bawaan. AI hanya menyusun draf penyebab dari catatan shift, dan staf wajib menyetujuinya. AI tidak mengubah hitungan.</li>
+      <li data-en="Interface in two languages (Indonesian and English), light and dark mode, responsive layout, and an in-app user guide.">Antarmuka dalam dua bahasa (Indonesia dan English), mode terang dan gelap, tampilan responsif, dan panduan pengguna di dalam aplikasi.</li>
+      <li data-en="Redesigned the landing page, sign-in, and panel with a color token system. The contrast of 32 color pairs was measured, and menus, modals, and confirmation dialogs were tested with mouse and keyboard.">Desain ulang landing, login, dan panel dengan sistem token warna. Kontras 32 pasangan warna diukur, dan menu, modal, serta dialog konfirmasi diuji dengan klik dan keyboard.</li>
+      <li data-en="Edge cases handled in automated tests, such as empty data, invalid numbers, and wrong permissions.">Penanganan kasus tepi di tes otomatis, misalnya data kosong, angka tidak valid, dan hak akses yang salah.</li>
+    </ul>
+  </section>
+
+  <section class="detail-sec">
+    <h2 class="h3 rv" data-en="Result">Hasil</h2>
+    <h3 class="shots-role rv" data-en="Public pages">Halaman publik</h3>
+    <div class="screens wide rv">
+      <figure class="screen">
+        <img src="assets/yield-susut/landing-light.jpg" alt="Yield dan Susut Resin: halaman depan mode terang dengan contoh perhitungan yield dan susut dari 1.000 kg bahan masuk" data-en-alt="Yield dan Susut Resin: landing page in light mode with a sample yield and loss calculation from 1,000 kg of input material" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Landing page, light mode: a sample yield and loss calculation.">Halaman depan, mode terang: contoh perhitungan yield dan susut.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/yield-susut/landing-dark.jpg" alt="Yield dan Susut Resin: halaman depan mode gelap" data-en-alt="Yield dan Susut Resin: landing page in dark mode" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Landing page, dark mode.">Halaman depan, mode gelap.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/yield-susut/login-light.jpg" alt="Yield dan Susut Resin: halaman masuk mode terang" data-en-alt="Yield dan Susut Resin: sign-in page in light mode" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Sign-in page, light mode: accounts are created by the superadmin, no self-registration.">Halaman masuk, mode terang: akun dibuat oleh superadmin, tanpa pendaftaran mandiri.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/yield-susut/login-dark.jpg" alt="Yield dan Susut Resin: halaman masuk mode gelap" data-en-alt="Yield dan Susut Resin: sign-in page in dark mode" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Sign-in page, dark mode.">Halaman masuk, mode gelap.</figcaption>
+      </figure>
+    </div>
+    <h3 class="shots-role rv" data-en="Panel (sample data)">Panel (data contoh)</h3>
+    <div class="screens wide rv">
+      <figure class="screen">
+        <img src="assets/yield-susut/dasbor-terang.jpg" alt="Yield dan Susut Resin: dasbor dengan jumlah batch menunggu tinjauan QC, yield bulan ini, dan batch terbaru" data-en-alt="Yield dan Susut Resin: dashboard with batches awaiting QC review, this month's yield, and the latest batches" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Dashboard: batches awaiting review, this month's yield, and the latest batches.">Dasbor: batch menunggu tinjauan, yield bulan ini, dan batch terbaru.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/yield-susut/detail-batch-terang.jpg" alt="Yield dan Susut Resin: detail batch dengan bar neraca bahan (roll jadi, reject, susut), tinjauan QC, dan catatan shift" data-en-alt="Yield dan Susut Resin: batch detail with the material balance bar (finished rolls, reject, loss), QC review, and shift notes" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Batch detail, light mode: material balance bar, QC review, and shift notes.">Detail batch, mode terang: bar neraca bahan, tinjauan QC, dan catatan shift.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/yield-susut/detail-batch-gelap.jpg" alt="Yield dan Susut Resin: detail batch mode gelap" data-en-alt="Yield dan Susut Resin: batch detail in dark mode" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Batch detail, dark mode.">Detail batch, mode gelap.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/yield-susut/tren-yield-terang.jpg" alt="Yield dan Susut Resin: tren yield per produk dengan total periode dan tombol ekspor Excel" data-en-alt="Yield dan Susut Resin: yield trend per product with period totals and an Excel export button" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Yield trend, light mode: period totals and Excel export.">Tren yield, mode terang: total periode dan ekspor ke Excel.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/yield-susut/tren-yield-gelap.jpg" alt="Yield dan Susut Resin: tren yield mode gelap" data-en-alt="Yield dan Susut Resin: yield trend in dark mode" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Yield trend, dark mode.">Tren yield, mode gelap.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <nav class="detail-end rv" aria-label="Navigasi proyek" data-en-aria-label="Project navigation">
+    <a class="btn ghost" href="projects.html" data-en="<span aria-hidden=true>←&nbsp;</span> All projects"><span aria-hidden="true">←&nbsp;</span> Semua proyek</a>
+  </nav>
+</main>
+
+<footer class="wrap foot">
+  <span>© <span id="year">2026</span> Jeremiah Reeno De Satria Kurniawan Siauw</span>
+  <a href="index.html" data-en="Home">Beranda</a>
+</footer>
+
+<script src="i18n.js?v=2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="script.js?v=7" defer></script>
+</body>
+</html>

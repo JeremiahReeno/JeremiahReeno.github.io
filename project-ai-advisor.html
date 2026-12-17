@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=38">
 <script>(function(d){d.classList.add('js');setTimeout(function(){d.classList.add('anim-off')},4000);
 /* Tema: pilihan tersimpan, kalau belum ada ikut pengaturan perangkat. Dipasang sebelum halaman tampil supaya tidak berkedip. */
 var t;try{t=localStorage.getItem('theme')}catch(e){}
@@ -52,7 +52,7 @@ d.setAttribute('data-theme',t)})(document.documentElement)</script>
     <a class="crumb" href="projects.html" data-en="<span aria-hidden=true>←</span> Back to Projects"><span aria-hidden="true">←</span> Kembali ke Proyek</a>
     <p class="label" data-en="Web app · Team project">Aplikasi web · Proyek tim</p>
     <h1 class="page-title">AI Academic Advisor</h1>
-    <p class="lead" data-en="A web-based academic assistant for Information Systems students at Universitas Dinamika. It helps students plan their courses within prerequisites and credit limits, choose a concentration, and check their final project eligibility. It also includes a campus information chatbot that finds answers in the official guideline documents without using a third-party LLM.">Asisten akademik berbasis web untuk mahasiswa S1 Sistem Informasi Universitas Dinamika. Sistem ini membantu mahasiswa menyusun KRS sesuai prasyarat dan batas SKS, memilih peminatan, dan memeriksa kelayakan Tugas Akhir. Ada juga chatbot informasi kampus yang mencari jawaban dari dokumen pedoman resmi tanpa memakai LLM pihak ketiga.</p>
+    <p class="lead" data-en="A web-based academic assistant for Information Systems students at Universitas Dinamika. It helps students plan their courses within prerequisites and credit limits, choose a concentration, and check their final project eligibility. It also includes a campus information chatbot that finds answers in the official guideline documents and phrases them in plain language with a local LLM (Ollama) running on our own machine, with no third-party AI API.">Asisten akademik berbasis web untuk mahasiswa S1 Sistem Informasi Universitas Dinamika. Sistem ini membantu mahasiswa menyusun KRS sesuai prasyarat dan batas SKS, memilih peminatan, dan memeriksa kelayakan Tugas Akhir. Ada juga chatbot informasi kampus yang mencari jawaban dari dokumen pedoman resmi, lalu merangkumnya dalam bahasa sehari-hari dengan LLM lokal (Ollama) yang berjalan di mesin sendiri, tanpa API AI pihak ketiga.</p>
     <p class="body" data-en="Built by a team of 8 (Kelompok Roblox). I help develop the web application and process the academic data.">Dikerjakan oleh tim beranggotakan 8 orang (Kelompok Roblox). Saya ikut mengembangkan aplikasi web dan mengolah data akademiknya.</p>
     <div class="feature-cta" hidden>
       <!-- REPO PRIVATE: hapus tanda komentar ini setelah repo ai-academic-advisor dijadikan public
@@ -62,7 +62,7 @@ d.setAttribute('data-theme',t)})(document.documentElement)</script>
     <dl class="facts">
       <div><dt data-en="Role">Peran</dt><dd>Developer</dd></div>
       <div><dt data-en="Year">Tahun</dt><dd>2026</dd></div>
-      <div><dt>Status</dt><dd><span class="status" data-en="In development">Dalam pengembangan</span></dd></div>
+      <div><dt>Status</dt><dd><span class="status done" data-en="Completed">Selesai</span></dd></div>
       <div><dt data-en="Team">Tim</dt><dd data-en="8 people">8 orang</dd></div>
     </dl>
   </header>
@@ -76,6 +76,7 @@ d.setAttribute('data-theme',t)})(document.documentElement)</script>
       <li><img src="assets/tools/tailwind.svg" alt="" width="36" height="36">Tailwind CSS</li>
       <li><img src="assets/tools/mysql.svg" alt="" width="36" height="36">MySQL</li>
       <li><img src="assets/tools/python.svg" alt="" width="36" height="36">Python</li>
+      <li><span class="ti" aria-hidden="true">O</span><span>Ollama<small data-en="local LLM, qwen2.5:7b">LLM lokal, qwen2.5:7b</small></span></li>
       <li><img src="assets/tools/fastapi.svg" alt="" width="36" height="36"><span>FastAPI<small data-en="planned">direncanakan</small></span></li>
       <li><img src="assets/tools/huggingface.svg" alt="" width="36" height="36"><span>Sentence-Transformers<small data-en="planned">direncanakan</small></span></li>
       <li><span class="ti" aria-hidden="true">PU</span><span>PHPUnit<small data-en="67 automated tests">67 tes otomatis</small></span></li>
@@ -92,6 +93,7 @@ d.setAttribute('data-theme',t)})(document.documentElement)</script>
       <li data-en="The 2025 Information Systems curriculum from the official Academic Guidelines: 68 courses, credit rules (Article 14), and the grading scale (Article 16). The data is cross-checked against SIAKAD, and every correction is logged.">Kurikulum S1 SI 2025 dari Pedoman Akademik resmi: 68 mata kuliah, aturan SKS (Pasal 14), dan skala nilai (Pasal 16). Data diperiksa ulang dengan data SIAKAD, dan setiap koreksi dicatat.</li>
       <li data-en="SIAKAD data import from CSV: upload, preview, then import. Every row is validated, failed rows are reported with the reason, and existing data is updated without duplicates. The structure is ready to connect directly to the SIAKAD API later.">Impor data SIAKAD dari CSV: alurnya unggah, pratinjau, lalu impor. Setiap baris diperiksa, baris yang gagal dilaporkan beserta alasannya, dan data lama diperbarui tanpa duplikat. Strukturnya sudah disiapkan supaya nanti bisa langsung tersambung ke API SIAKAD.</li>
       <li data-en="Test data: 200 students with 5,784 grade records, created by a generator that follows the curriculum and prerequisites.">Data uji: 200 mahasiswa dengan 5.784 riwayat nilai, dibuat oleh generator yang mengikuti kurikulum dan prasyarat.</li>
+      <li data-en="Campus chatbot: finds the relevant parts of the official guideline, then a local LLM (Ollama) phrases the answer in plain language and cites the source. The LLM only receives the question and guideline excerpts, never a student's identity or grades. If the LLM is off, the chatbot still shows the original guideline points.">Chatbot kampus: mencari bagian pedoman resmi yang relevan, lalu LLM lokal (Ollama) merangkumnya dalam bahasa sehari-hari beserta sumbernya. LLM hanya menerima pertanyaan dan potongan pedoman, tanpa identitas maupun nilai mahasiswa. Bila LLM mati, chatbot tetap menampilkan poin pedoman aslinya.</li>
       <li data-en="Interface: responsive on laptops and phones, with attention to accessibility (contrast, keyboard navigation, form labels).">Tampilan: responsif di laptop maupun ponsel, dan memperhatikan aksesibilitas (kontras, navigasi keyboard, label formulir).</li>
       <li data-en="Testing: 67 automated tests with PHPUnit.">Pengujian: 67 tes otomatis dengan PHPUnit.</li>
     </ul>
@@ -99,8 +101,55 @@ d.setAttribute('data-theme',t)})(document.documentElement)</script>
 
   <section class="detail-sec">
     <h2 class="h3 rv" data-en="Result">Hasil</h2>
-    <!-- Ganti kotak ini dengan screenshot: <div class="screens"> berisi <figure class="screen"><img src="assets/advisor-....jpg" alt="..."></figure> -->
-    <div class="result-empty rv" data-en="AI Academic Advisor screenshots coming soon">Tampilan AI Academic Advisor menyusul</div>
+    <h3 class="shots-role rv" data-en="Head of Program (Program Admin)">Kaprodi (Admin Prodi)</h3>
+    <div class="screens wide rv">
+      <figure class="screen">
+        <img src="assets/ai-advisor/kaprodi-beranda.jpg" alt="Kaprodi: beranda dengan ringkasan jumlah mahasiswa, dokumen pedoman aktif, dan topik TA" data-en-alt="Head of Program: home with a summary of students, active guideline documents, and final project topics" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Home: data summary and shortcuts to the management menus.">Beranda: ringkasan data dan jalan pintas ke menu pengelolaan.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/ai-advisor/kaprodi-impor.jpg" alt="Kaprodi: halaman Impor Data SIAKAD dengan pilihan jenis data dan templat CSV" data-en-alt="Head of Program: SIAKAD data import page with data types and CSV templates" width="1440" height="900" loading="lazy">
+        <figcaption data-en="SIAKAD data import: upload CSVs for curriculum, credit rules, students, and grades.">Impor Data SIAKAD: unggah CSV kurikulum, aturan SKS, mahasiswa, dan nilai.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/ai-advisor/kaprodi-dokumen-pedoman.jpg" alt="Kaprodi: halaman Dokumen Pedoman yang menjadi sumber jawaban chatbot" data-en-alt="Head of Program: Guideline Documents page that feeds the chatbot" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Guideline documents: the documents the chatbot answers from.">Dokumen Pedoman: dokumen yang menjadi sumber jawaban chatbot.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/ai-advisor/kaprodi-rekap.jpg" alt="Kaprodi: Rekap Peminatan dengan grafik pilihan mahasiswa dan rekomendasi sistem" data-en-alt="Head of Program: Concentration Summary with a chart of student choices and system recommendations" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Concentration summary: student choices and system recommendations per concentration.">Rekap Peminatan: pilihan mahasiswa dan rekomendasi sistem per peminatan.</figcaption>
+      </figure>
+    </div>
+    <h3 class="shots-role rv" data-en="Student">Mahasiswa</h3>
+    <div class="screens wide rv">
+      <figure class="screen">
+        <img src="assets/ai-advisor/mahasiswa-beranda.jpg" alt="Mahasiswa: beranda dengan IPK, SKS lulus, status draf KRS, dan menu fitur" data-en-alt="Student: home with GPA, passed credits, study plan draft status, and feature menu" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Home: GPA, passed credits, and study plan draft status.">Beranda: IPK, SKS lulus, dan status draf KRS.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/ai-advisor/mahasiswa-krs.jpg" alt="Mahasiswa: Draf KRS dengan batas SKS dan daftar mata kuliah yang layak diambil" data-en-alt="Student: study plan draft with the credit limit and the list of eligible courses" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Study plan draft: prerequisites and credit limit are checked automatically.">Draf KRS: prasyarat dan batas SKS diperiksa otomatis.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/ai-advisor/mahasiswa-peminatan.jpg" alt="Mahasiswa: Analisis Peminatan dengan match rate tiap peminatan" data-en-alt="Student: Concentration Analysis with the match rate for each concentration" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Concentration analysis: match rate calculated from course grades.">Analisis Peminatan: match rate dihitung dari nilai mata kuliah.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/ai-advisor/mahasiswa-tugas-akhir.jpg" alt="Mahasiswa: halaman Tugas Akhir dengan kelayakan akademik dan usulan topik" data-en-alt="Student: Final Project page with academic eligibility and topic proposal" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Final project: eligibility check and topic proposal with a candidate supervisor.">Tugas Akhir: cek kelayakan dan usulan topik beserta calon pembimbing.</figcaption>
+      </figure>
+      <figure class="screen">
+        <img src="assets/ai-advisor/mahasiswa-chatbot.jpg" alt="Mahasiswa: Campus Chatbot menjawab syarat yudisium beserta sumber pedoman" data-en-alt="Student: Campus Chatbot answering the graduation requirements with the guideline source" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Campus chatbot: answers from the guideline document, always with the source.">Chatbot kampus: jawaban dari dokumen pedoman, selalu disertai sumber.</figcaption>
+      </figure>
+    </div>
+    <h3 class="shots-role rv" data-en="Academic Advisor">Dosen Wali</h3>
+    <div class="screens wide rv">
+      <figure class="screen">
+        <img src="assets/ai-advisor/dosen-wali-draf-krs.jpg" alt="Dosen Wali: daftar draf KRS mahasiswa wali beserta statusnya" data-en-alt="Academic Advisor: list of advisee study plan drafts with their status" width="1440" height="900" loading="lazy">
+        <figcaption data-en="Advisee study plan drafts and their validation status.">Draf KRS mahasiswa wali beserta status validasinya.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <nav class="detail-end rv" aria-label="Navigasi proyek" data-en-aria-label="Project navigation">
